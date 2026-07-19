@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Gustavo Santos Ferreira da Costa, desenvolvedor de jogos digitais com foco em Unity, C# e programação de gameplay.">
+  <meta name="theme-color" content="#090b10">
+  <meta property="og:title" content="Gustavo Santos | Desenvolvedor de Jogos Digitais">
+  <meta property="og:description" content="Projetos de gameplay, sistemas de jogo e experiências interativas desenvolvidos com Unity, C#, Godot e Ren'Py.">
+  <meta property="og:type" content="website">
+  <title>Gustavo Santos | Desenvolvedor de Jogos Digitais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-soft: #0d1118;
+      --surface: #111720;
+      --surface-strong: #151d28;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.15);
+      --text: #f4f7fb;
+      --muted: #9ba8b8;
+      --accent: #49c6e5;
+      --accent-strong: #7adcf2;
+      --accent-soft: rgba(73, 198, 229, 0.12);
+      --success: #7dd3a8;
+      --max-width: 1180px;
+      --nav-height: 76px;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 30px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+      --transition: 220ms ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 26px);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 82% 12%, rgba(73, 198, 229, 0.09), transparent 24rem),
+        linear-gradient(180deg, #090b10 0%, #0a0d13 56%, #090b10 100%);
+      font-family: "Source Sans 3", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    ::selection {
+      color: #061016;
+      background: var(--accent-strong);
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 9999;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      color: #071016;
+      background: var(--accent-strong);
+      border-radius: 8px;
+      font-weight: 700;
+      transform: translateY(-150%);
+      transition: transform var(--transition);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(122, 220, 242, 0.78);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(calc(100% - 36px), var(--max-width));
+      margin-inline: auto;
+    }
+
+    .section {
+      position: relative;
+      padding: 96px 0;
+    }
+
+    .section--compact {
+      padding-top: 48px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      color: var(--accent-strong);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .section-kicker::before {
+      width: 26px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    .section-heading {
+      max-width: 750px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(2rem, 7vw, 3.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .section-heading p {
+      max-width: 680px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 11px;
+      color: #c8f4fc;
+      background: rgba(73, 198, 229, 0.07);
+      border: 1px solid rgba(73, 198, 229, 0.2);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      content: "";
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(125, 211, 168, 0.08);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-weight: 700;
+      transition:
+        transform var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button--primary {
+      color: #061016;
+      background: var(--accent-strong);
+      box-shadow: 0 12px 32px rgba(73, 198, 229, 0.16);
+    }
+
+    .button--primary:hover {
+      background: #9ee8f7;
+      box-shadow: 0 15px 38px rgba(73, 198, 229, 0.24);
+    }
+
+    .button--secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.035);
+      border-color: var(--line-strong);
+    }
+
+    .button--secondary:hover {
+      color: var(--accent-strong);
+      background: rgba(73, 198, 229, 0.06);
+      border-color: rgba(73, 198, 229, 0.35);
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: var(--nav-height);
+      border-bottom: 1px solid transparent;
+      transition:
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(9, 11, 16, 0.78);
+      border-color: var(--line);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .navbar {
+      display: flex;
+      height: 100%;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: #071016;
+      background: var(--accent-strong);
+      border-radius: 9px;
+      font-size: 0.82rem;
+      letter-spacing: -0.05em;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 8px 11px;
+      color: var(--muted);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .menu-toggle {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      z-index: 999;
+      top: calc(var(--nav-height) + 8px);
+      right: 18px;
+      left: 18px;
+      display: grid;
+      gap: 5px;
+      padding: 14px;
+      visibility: hidden;
+      opacity: 0;
+      background: rgba(13, 17, 24, 0.97);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transform: translateY(-8px);
+      transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+      backdrop-filter: blur(18px);
+    }
+
+    .mobile-menu.is-open {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-menu a {
+      padding: 13px 14px;
+      color: var(--muted);
+      border-radius: 9px;
+      font-weight: 600;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      min-height: 100svh;
+      align-items: center;
+      padding: calc(var(--nav-height) + 74px) 0 72px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      max-width: 860px;
+      margin: 22px 0 0;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(3.25rem, 15vw, 7rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.065em;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--accent-strong);
+    }
+
+    .hero-role {
+      max-width: 780px;
+      margin: 28px 0 0;
+      color: #d7e0ea;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(1.25rem, 4vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-summary {
+      max-width: 690px;
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: clamp(1.04rem, 3vw, 1.18rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      min-height: 390px;
+      place-items: center;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      width: min(78vw, 390px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(73, 198, 229, 0.13);
+      border-radius: 50%;
+    }
+
+    .hero-orbit::before,
+    .hero-orbit::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 50%;
+    }
+
+    .hero-orbit::before {
+      inset: 13%;
+    }
+
+    .hero-orbit::after {
+      inset: 27%;
+    }
+
+    .hero-panel {
+      position: relative;
+      z-index: 2;
+      width: min(86vw, 350px);
+      padding: 26px;
+      background: linear-gradient(145deg, rgba(21, 29, 40, 0.96), rgba(13, 17, 24, 0.9));
+      border: 1px solid var(--line-strong);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      transform: rotate(-2deg);
+    }
+
+    .terminal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .terminal-dots span {
+      width: 7px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+    }
+
+    .monogram {
+      display: grid;
+      width: 112px;
+      height: 112px;
+      margin-bottom: 24px;
+      place-items: center;
+      color: #061016;
+      background: var(--accent-strong);
+      border-radius: 25px;
+      font-family: "Outfit", sans-serif;
+      font-size: 2.45rem;
+      font-weight: 700;
+      letter-spacing: -0.09em;
+      box-shadow: 0 20px 50px rgba(73, 198, 229, 0.18);
+    }
+
+    .code-line {
+      display: flex;
+      gap: 10px;
+      margin: 8px 0;
+      color: #c9d3df;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+    }
+
+    .code-line .num {
+      color: #536171;
+      user-select: none;
+    }
+
+    .code-line .key {
+      color: var(--accent-strong);
+    }
+
+    .floating-label {
+      position: absolute;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      color: #dce5ee;
+      background: rgba(13, 17, 24, 0.9);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      font-size: 0.78rem;
+      font-weight: 700;
+      backdrop-filter: blur(14px);
+    }
+
+    .floating-label::before {
+      width: 7px;
+      height: 7px;
+      content: "";
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .floating-label--one {
+      top: 16%;
+      right: 0;
+    }
+
+    .floating-label--two {
+      bottom: 12%;
+      left: 0;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .about-card {
+      padding: clamp(24px, 5vw, 42px);
+      background: rgba(17, 23, 32, 0.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+    }
+
+    .about-card p {
+      margin: 0;
+      color: #c6d0dc;
+      font-size: clamp(1.05rem, 3vw, 1.22rem);
+    }
+
+    .about-card p + p {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .skills-card {
+      padding: clamp(24px, 5vw, 34px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+    }
+
+    .skills-card h3 {
+      margin: 0 0 20px;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.2rem;
+    }
+
+    .skills-group + .skills-group {
+      margin-top: 23px;
+    }
+
+    .skills-label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      color: #dce5ef;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .tag::before {
+      width: 5px;
+      height: 5px;
+      content: "";
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .capability-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .capability {
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+
+    .capability strong {
+      display: block;
+      margin-bottom: 5px;
+      font-family: "Outfit", sans-serif;
+      font-size: 1rem;
+    }
+
+    .capability span {
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    /* Projects */
+    .projects-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -12px 0 30px;
+    }
+
+    .filter-button {
+      padding: 8px 12px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.87rem;
+      font-weight: 700;
+      transition:
+        color var(--transition),
+        border-color var(--transition),
+        background var(--transition);
+    }
+
+    .filter-button:hover,
+    .filter-button.is-active {
+      color: #dff8fd;
+      background: var(--accent-soft);
+      border-color: rgba(73, 198, 229, 0.35);
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .project-card {
+      --project-color: var(--accent);
+      position: relative;
+      display: flex;
+      min-height: 330px;
+      flex-direction: column;
+      padding: 24px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.028), transparent 55%),
+        var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition),
+        opacity var(--transition);
+    }
+
+    .project-card::before {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      content: "";
+      background: linear-gradient(90deg, transparent, var(--project-color), transparent);
+      opacity: 0.7;
+    }
+
+    .project-card::after {
+      position: absolute;
+      top: -90px;
+      right: -90px;
+      width: 190px;
+      height: 190px;
+      content: "";
+      background: var(--project-color);
+      border-radius: 50%;
+      opacity: 0.055;
+      filter: blur(10px);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .project-card:hover {
+      z-index: 2;
+      border-color: color-mix(in srgb, var(--project-color) 42%, transparent);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.28);
+      transform: translateY(-6px);
+    }
+
+    .project-card:hover::after {
+      opacity: 0.1;
+      transform: scale(1.08);
+    }
+
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    .project-card--featured {
+      min-height: 370px;
+    }
+
+    .project--csharp { --project-color: #9b7de0; }
+    .project--gdscript { --project-color: #65b8d4; }
+    .project--renpy { --project-color: #e48a9d; }
+    .project--shader { --project-color: #d7b86a; }
+    .project--java { --project-color: #e38b59; }
+    .project--web { --project-color: #49c6e5; }
+
+    .project-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .language-mark {
+      display: grid;
+      min-width: 48px;
+      height: 48px;
+      padding: 0 11px;
+      place-items: center;
+      color: var(--project-color);
+      background: color-mix(in srgb, var(--project-color) 9%, transparent);
+      border: 1px solid color-mix(in srgb, var(--project-color) 23%, transparent);
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .project-type {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .project-card h3 {
+      position: relative;
+      z-index: 1;
+      margin: 24px 0 0;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(1.35rem, 4vw, 1.65rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+
+    .project-card p {
+      position: relative;
+      z-index: 1;
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .project-stack {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 20px 0 0;
+    }
+
+    .project-stack span {
+      padding: 5px 8px;
+      color: #c6d0dc;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .project-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-top: auto;
+      padding-top: 24px;
+      color: var(--text);
+      font-weight: 700;
+      transition: color var(--transition), gap var(--transition);
+    }
+
+    .project-link:hover {
+      gap: 12px;
+      color: var(--project-color);
+    }
+
+    .repository-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+      padding: 18px 20px;
+      color: var(--muted);
+      background: rgba(17, 23, 32, 0.5);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+
+    .repository-note a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    /* Experience */
+    .experience-layout {
+      display: grid;
+      gap: 30px;
+    }
+
+    .experience-intro {
+      padding: 26px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(73, 198, 229, 0.2);
+      border-radius: var(--radius-md);
+    }
+
+    .experience-intro strong {
+      display: block;
+      margin-bottom: 8px;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.28rem;
+    }
+
+    .experience-intro p {
+      margin: 0;
+      color: #b9c8d6;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline::before {
+      position: absolute;
+      top: 20px;
+      bottom: 20px;
+      left: 17px;
+      width: 1px;
+      content: "";
+      background: linear-gradient(var(--accent), rgba(255, 255, 255, 0.08));
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+    }
+
+    .timeline-dot {
+      position: relative;
+      z-index: 1;
+      width: 11px;
+      height: 11px;
+      margin: 24px auto 0;
+      background: var(--accent-strong);
+      border: 3px solid var(--bg);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(73, 198, 229, 0.16);
+    }
+
+    .timeline-card {
+      padding: 22px;
+      background: rgba(17, 23, 32, 0.74);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .timeline-card:hover {
+      border-color: rgba(73, 198, 229, 0.22);
+      transform: translateX(3px);
+    }
+
+    .timeline-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 18px;
+    }
+
+    .timeline-card h3 {
+      margin: 0;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.18rem;
+    }
+
+    .timeline-period {
+      color: var(--accent-strong);
+      font-size: 0.81rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .timeline-company {
+      margin: 5px 0 0;
+      color: #c3ceda;
+      font-weight: 600;
+    }
+
+    .timeline-card p:last-child {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact-panel {
+      position: relative;
+      display: grid;
+      gap: 30px;
+      padding: clamp(28px, 7vw, 62px);
+      overflow: hidden;
+      background:
+        linear-gradient(130deg, rgba(73, 198, 229, 0.1), transparent 48%),
+        var(--surface);
+      border: 1px solid rgba(73, 198, 229, 0.2);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-panel::after {
+      position: absolute;
+      right: -140px;
+      bottom: -140px;
+      width: 340px;
+      height: 340px;
+      content: "";
+      border: 1px solid rgba(73, 198, 229, 0.17);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 42px rgba(73, 198, 229, 0.035),
+        0 0 0 84px rgba(73, 198, 229, 0.025);
+    }
+
+    .contact-copy,
+    .contact-actions {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-copy h2 {
+      max-width: 720px;
+      margin: 0;
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(2.1rem, 8vw, 4.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+
+    .contact-copy p {
+      max-width: 650px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.07rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .contact-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #c8d3df;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .contact-status::before {
+      width: 8px;
+      height: 8px;
+      content: "";
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(125, 211, 168, 0.08);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 32px 0 38px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 24px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 0.89rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-strong);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 90ms; }
+    .reveal-delay-2 { transition-delay: 180ms; }
+
+    @media (min-width: 640px) {
+      .container {
+        width: min(calc(100% - 56px), var(--max-width));
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .capability-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-card--featured {
+        grid-column: span 2;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .menu-toggle,
+      .mobile-menu {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.7fr);
+        gap: 30px;
+      }
+
+      .about-grid {
+        grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+      }
+
+      .experience-layout {
+        grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1.3fr);
+        align-items: start;
+      }
+
+      .experience-intro {
+        position: sticky;
+        top: calc(var(--nav-height) + 24px);
+      }
+
+      .contact-panel {
+        grid-template-columns: minmax(0, 1.25fr) auto;
+        align-items: end;
+      }
+
+      .contact-actions {
+        max-width: 280px;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .section {
+        padding: 122px 0;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .project-card--featured {
+        grid-column: span 1;
+      }
+
+      .project-card--wide {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-actions .button,
+      .contact-actions .button {
+        width: 100%;
+      }
+
+      .hero-meta {
+        display: grid;
+      }
+
+      .floating-label--one {
+        right: -4px;
+      }
+
+      .floating-label--two {
+        left: -4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+  <noscript><style>.reveal{opacity:1;transform:none}.mobile-menu{display:none}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Voltar ao início">
+        <span class="brand-mark" aria-hidden="true">GS</span>
+        <span>Gustavo Santos</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#contato">Contato</a>
+      </div>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="#sobre">Sobre</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#contato">Contato</a>
+  </div>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal">Disponível para projetos e oportunidades</span>
+          <h1 id="hero-title" class="reveal reveal-delay-1">Gustavo <span>Santos.</span></h1>
+          <p class="hero-role reveal reveal-delay-1">Desenvolvedor de Jogos Digitais com foco em Unity, C# e programação de gameplay.</p>
+          <p class="hero-summary reveal reveal-delay-2">
+            Transformo ideias de jogo em sistemas funcionais, responsivos e bem estruturados. Minha experiência reúne mecânicas de combate, inteligência artificial, interfaces, narrativa interativa e testes de gameplay.
+          </p>
+
+          <div class="hero-actions reveal reveal-delay-2">
+            <a class="button button--primary" href="#projetos">
+              Ver projetos
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </a>
+            <a class="button button--secondary" href="https://www.linkedin.com/in/gustavo-santos-85408a32b" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M10 14 19 5M19 14v5H5V5h5"></path></svg>
+            </a>
+            <a class="button button--secondary" href="https://github.com/GustavoSantos7inkiro" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M10 14 19 5M19 14v5H5V5h5"></path></svg>
+            </a>
+          </div>
+
+          <div class="hero-meta reveal reveal-delay-2" aria-label="Informações rápidas">
+            <span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+              Recife, Pernambuco
+            </span>
+            <span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8M8 13h5M5 19l2.5-3H19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2Z"></path></svg>
+              Português · Inglês em desenvolvimento
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-2" aria-hidden="true">
+          <div class="hero-orbit"></div>
+          <div class="hero-panel">
+            <div class="terminal-head">
+              <span>player-profile.cs</span>
+              <span class="terminal-dots"><span></span><span></span><span></span></span>
+            </div>
+            <div class="monogram">GS</div>
+            <div class="code-line"><span class="num">01</span><span><span class="key">role</span> = "Gameplay Developer";</span></div>
+            <div class="code-line"><span class="num">02</span><span><span class="key">engine</span> = "Unity";</span></div>
+            <div class="code-line"><span class="num">03</span><span><span class="key">language</span> = "C#";</span></div>
+            <div class="code-line"><span class="num">04</span><span><span class="key">focus</span> = "Player Experience";</span></div>
+          </div>
+          <span class="floating-label floating-label--one">Gameplay systems</span>
+          <span class="floating-label floating-label--two">Clean, testable code</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Sobre mim</span>
+          <h2 id="sobre-title">Código a serviço da experiência do jogador.</h2>
+          <p>Formação em Desenvolvimento de Jogos Digitais e prática em projetos 2D, 3D, narrativos e de realidade virtual.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-card reveal">
+            <p>
+              Sou desenvolvedor de jogos brasileiro, graduado em Desenvolvimento de Jogos Digitais, com foco principal em programação de gameplay na Unity e em C#. Gosto de construir mecânicas que tenham resposta clara, regras consistentes e uma boa sensação de controle.
+            </p>
+            <p>
+              Ao longo dos projetos, atuei com movimentação, combate, sistemas de vida e dano, inteligência artificial, interfaces, progressão, narrativa ramificada, level design, testes e correção de erros. Também tenho experiência acadêmica com Godot, Ren’Py, Java e projetos em realidade virtual.
+            </p>
+
+            <div class="capability-grid">
+              <div class="capability">
+                <strong>Gameplay</strong>
+                <span>Movimentação, combate, projéteis, dano, estados e progressão.</span>
+              </div>
+              <div class="capability">
+                <strong>Sistemas de jogo</strong>
+                <span>IA, interfaces, multiplayer local, vitória, cooldowns e estamina.</span>
+              </div>
+              <div class="capability">
+                <strong>Qualidade</strong>
+                <span>Testes, identificação de bugs, refatoração e manutenção de código.</span>
+              </div>
+              <div class="capability">
+                <strong>Design técnico</strong>
+                <span>Level design, narrativa interativa e integração entre código e experiência.</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="skills-card reveal reveal-delay-1" aria-labelledby="skills-title">
+            <h3 id="skills-title">Competências técnicas</h3>
+
+            <div class="skills-group">
+              <span class="skills-label">Engines</span>
+              <div class="tags">
+                <span class="tag">Unity</span>
+                <span class="tag">Godot</span>
+                <span class="tag">Ren’Py</span>
+              </div>
+            </div>
+
+            <div class="skills-group">
+              <span class="skills-label">Linguagens</span>
+              <div class="tags">
+                <span class="tag">C#</span>
+                <span class="tag">Java</span>
+                <span class="tag">GDScript</span>
+                <span class="tag">Ren’Py Script</span>
+                <span class="tag">Python básico</span>
+              </div>
+            </div>
+
+            <div class="skills-group">
+              <span class="skills-label">Ferramentas e práticas</span>
+              <div class="tags">
+                <span class="tag">Git</span>
+                <span class="tag">GitHub</span>
+                <span class="tag">Git LFS</span>
+                <span class="tag">Visual Studio</span>
+                <span class="tag">VS Code</span>
+                <span class="tag">Debugging</span>
+                <span class="tag">Refatoração</span>
+              </div>
+            </div>
+
+            <div class="skills-group">
+              <span class="skills-label">Áreas</span>
+              <div class="tags">
+                <span class="tag">Gameplay Programming</span>
+                <span class="tag">Game Design</span>
+                <span class="tag">Level Design</span>
+                <span class="tag">Game QA</span>
+                <span class="tag">UI de jogos</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos" aria-labelledby="projetos-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Projetos</span>
+          <h2 id="projetos-title">Projetos que mostram como eu penso e construo.</h2>
+          <p>Uma seleção dos repositórios públicos, com destaque para programação de jogos e fundamentos de desenvolvimento de software.</p>
+        </div>
+
+        <div class="projects-toolbar reveal" aria-label="Filtrar projetos">
+          <button class="filter-button is-active" type="button" data-filter="all">Todos</button>
+          <button class="filter-button" type="button" data-filter="unity">Unity e C#</button>
+          <button class="filter-button" type="button" data-filter="engines">Outras engines</button>
+          <button class="filter-button" type="button" data-filter="fundamentals">Fundamentos</button>
+          <button class="filter-button" type="button" data-filter="web">Portfólio</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <article class="project-card project-card--featured project--csharp reveal" data-category="unity">
+            <div class="project-top">
+              <span class="language-mark">C#</span>
+              <span class="project-type">Unity · Stealth Platformer 2D</span>
+            </div>
+            <h3>Ptero Escape</h3>
+            <p>Jogo 2D em que fui o único programador, responsável pela implementação completa em C#, interface, level design, testes e correção de erros.</p>
+            <div class="project-stack"><span>Unity</span><span>C#</span><span>Gameplay</span><span>UI</span><span>Level Design</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/Ptero-Escape-Unity-Code" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+
+          <article class="project-card project-card--featured project--csharp reveal reveal-delay-1" data-category="unity">
+            <div class="project-top">
+              <span class="language-mark">C#</span>
+              <span class="project-type">Unity · Combate local</span>
+            </div>
+            <h3>Canhão de Combate — A Batalha Final</h3>
+            <p>Jogo de combate com dois jogadores, disparos, vida, dano, terreno destrutível, estamina, cooldown, diferenciação de jogadores e sistema de vitória.</p>
+            <div class="project-stack"><span>Unity</span><span>C#</span><span>Multiplayer local</span><span>Projéteis</span><span>UI</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/Tanque-Combate-Unity-Code" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+
+          <article class="project-card project-card--featured project--gdscript reveal reveal-delay-2" data-category="engines">
+            <div class="project-top">
+              <span class="language-mark">GD</span>
+              <span class="project-type">Godot · Gameplay 2D</span>
+            </div>
+            <h3>Esqueleto Infernal</h3>
+            <p>Projeto em Godot com movimentação, inimigos, controle de estados, progressão, interface e ciclos de teste e correção.</p>
+            <div class="project-stack"><span>Godot</span><span>GDScript</span><span>IA</span><span>Estados</span><span>UI</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/Esqueleto-Godot-Code" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+
+          <article class="project-card project--renpy reveal" data-category="engines">
+            <div class="project-top">
+              <span class="language-mark">RP</span>
+              <span class="project-type">Ren’Py · Visual novel</span>
+            </div>
+            <h3>Medievalia</h3>
+            <p>Visual novel em que atuei como roteirista e programador, criando narrativa, personagens, diálogos, escolhas, ramificações, variáveis e condições.</p>
+            <div class="project-stack"><span>Ren’Py</span><span>Python</span><span>Narrativa</span><span>Branching</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/Medievalia-RenPy-Code" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+
+          <article class="project-card project--shader reveal reveal-delay-1" data-category="unity">
+            <div class="project-top">
+              <span class="language-mark">XR</span>
+              <span class="project-type">Unity · Realidade virtual</span>
+            </div>
+            <h3>Escape Room da Cabra Cabriola</h3>
+            <p>Projeto acadêmico de escape room 3D com elementos de terror, desenvolvido na Unity para estudos de realidade virtual e fluxo de trabalho com Git LFS.</p>
+            <div class="project-stack"><span>Unity 6</span><span>VR</span><span>XR</span><span>ShaderLab</span><span>Git LFS</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/ProjetoUnityVRCabra" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+
+          <article class="project-card project--csharp reveal reveal-delay-2" data-category="fundamentals">
+            <div class="project-top">
+              <span class="language-mark">.NET</span>
+              <span class="project-type">Console · Refatoração</span>
+            </div>
+            <h3>Sistema de Batalha Automatizada</h3>
+            <p>Sistema de turnos com ataques, cura limitada, dano aleatório, controle de vida e condições de vitória e derrota, estruturado com foco em legibilidade.</p>
+            <div class="project-stack"><span>C#</span><span>.NET 8</span><span>POO</span><span>Refatoração</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/Projeto-Sistema-de-batalha-automatizada" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+
+          <article class="project-card project--web reveal" data-category="web">
+            <div class="project-top">
+              <span class="language-mark">WEB</span>
+              <span class="project-type">HTML · CSS · JavaScript</span>
+            </div>
+            <h3>Portfólio Gustavo Santos</h3>
+            <p>Repositório destinado à publicação e evolução deste portfólio profissional, com página responsiva, acessível e construída sem frameworks pesados.</p>
+            <div class="project-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Design</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/Portfolio-Gustavo-Santos" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+
+          <article class="project-card project--java reveal reveal-delay-1" data-category="fundamentals">
+            <div class="project-top">
+              <span class="language-mark">JAVA</span>
+              <span class="project-type">POO · Interfaces e herança</span>
+            </div>
+            <h3>Atividade Java</h3>
+            <p>Exercício acadêmico de orientação a objetos voltado à prática de interfaces, herança e organização de classes em Java.</p>
+            <div class="project-stack"><span>Java</span><span>POO</span><span>Interfaces</span><span>Herança</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/Atividade-Java" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+
+          <article class="project-card project--java reveal reveal-delay-2" data-category="fundamentals">
+            <div class="project-top">
+              <span class="language-mark">JAVA</span>
+              <span class="project-type">Coleções · Listas</span>
+            </div>
+            <h3>Atividade Lista</h3>
+            <p>Exercício de fundamentos em Java para praticar estruturas de lista, manipulação de dados e organização lógica do programa.</p>
+            <div class="project-stack"><span>Java</span><span>Listas</span><span>Lógica</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/AtividadeLista" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+
+          <article class="project-card project--java reveal" data-category="fundamentals">
+            <div class="project-top">
+              <span class="language-mark">JAVA</span>
+              <span class="project-type">Controle de fluxo</span>
+            </div>
+            <h3>Atividade Switch Case</h3>
+            <p>Exercício de lógica para praticar decisões com switch case, validação de opções e construção de fluxos condicionais em Java.</p>
+            <div class="project-stack"><span>Java</span><span>Switch Case</span><span>Condicionais</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/AtividadeSwitchCase" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+
+          <article class="project-card project--java reveal reveal-delay-1" data-category="fundamentals">
+            <div class="project-top">
+              <span class="language-mark">JAVA</span>
+              <span class="project-type">Modelagem de classes</span>
+            </div>
+            <h3>Exercício Conta</h3>
+            <p>Prática de modelagem orientada a objetos em Java, usando uma entidade de conta para organizar atributos, comportamentos e regras básicas.</p>
+            <div class="project-stack"><span>Java</span><span>POO</span><span>Classes</span><span>Métodos</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/ExercicioConta" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+
+          <article class="project-card project--java reveal reveal-delay-2" data-category="fundamentals">
+            <div class="project-top">
+              <span class="language-mark">JAVA</span>
+              <span class="project-type">Entidade Produto</span>
+            </div>
+            <h3>Projeto Produto</h3>
+            <p>Exercício acadêmico de Java com foco na representação de produtos, encapsulamento de dados e aplicação de conceitos iniciais de orientação a objetos.</p>
+            <div class="project-stack"><span>Java</span><span>POO</span><span>Encapsulamento</span></div>
+            <a class="project-link" href="https://github.com/GustavoSantos7inkiro/ProjetoProduto-ExercicioJava" target="_blank" rel="noopener noreferrer">
+              Ver repositório
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </article>
+        </div>
+
+        <div class="repository-note reveal">
+          <span>O GitHub também contém o repositório de apresentação do perfil e o histórico completo de atualizações.</span>
+          <a href="https://github.com/GustavoSantos7inkiro?tab=repositories" target="_blank" rel="noopener noreferrer">
+            Ver todos no GitHub
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experiencia" aria-labelledby="experiencia-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Experiência e atuação</span>
+          <h2 id="experiencia-title">Responsabilidade técnica em projetos reais de aprendizagem.</h2>
+          <p>Minha experiência atual foi construída em projetos acadêmicos e autorais, com entregas completas e responsabilidades claramente definidas.</p>
+        </div>
+
+        <div class="experience-layout">
+          <aside class="experience-intro reveal">
+            <strong>Perfil em início de carreira</strong>
+            <p>Busco oportunidades como desenvolvedor Unity/C#, programador de gameplay, game designer técnico ou profissional de QA para jogos.</p>
+          </aside>
+
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <h3>Programador Unity e Gameplay</h3>
+                  <span class="timeline-period">Projetos em desenvolvimento</span>
+                </div>
+                <p class="timeline-company">Projetos autorais e colaborativos</p>
+                <p>Desenvolvimento de sistemas de gameplay, combate, inteligência artificial, chefes, interfaces, multiplayer local e correção de bugs em projetos 2D feitos na Unity.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal reveal-delay-1">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <h3>Único Programador do Projeto</h3>
+                  <span class="timeline-period">Projeto acadêmico</span>
+                </div>
+                <p class="timeline-company">Ptero Escape</p>
+                <p>Responsável por toda a programação em C#, implementação da interface, level design, testes e correções do jogo.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <h3>Único Programador do Projeto</h3>
+                  <span class="timeline-period">Projeto acadêmico</span>
+                </div>
+                <p class="timeline-company">Canhão de Combate — A Batalha Final</p>
+                <p>Implementação dos controles, disparos, projéteis, vida, dano, terreno destrutível, estamina, cooldown, identificação dos jogadores, interface e sistema de vitória.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal reveal-delay-1">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <h3>Roteirista e Programador Ren’Py</h3>
+                  <span class="timeline-period">Projeto acadêmico</span>
+                </div>
+                <p class="timeline-company">Medievalia</p>
+                <p>Criação da história, personagens, diálogos, escolhas e ramificações, além da programação completa e do controle de variáveis e progressão narrativa.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <h3>Desenvolvedor Godot</h3>
+                  <span class="timeline-period">Projeto acadêmico</span>
+                </div>
+                <p class="timeline-company">Esqueleto Infernal</p>
+                <p>Programação de movimentação, inimigos, estados, progressão, interface e testes usando Godot Engine e GDScript.</p>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal reveal-delay-1">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-card">
+                <div class="timeline-meta">
+                  <h3>Colaborador em Projeto Unity VR</h3>
+                  <span class="timeline-period">Projeto acadêmico</span>
+                </div>
+                <p class="timeline-company">Escape Room da Cabra Cabriola</p>
+                <p>Participação em projeto 3D de realidade virtual com Unity, XR e Git LFS, voltado à construção de um escape room com atmosfera de terror.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--compact" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-copy">
+            <span class="section-kicker">Contato</span>
+            <h2 id="contato-title">Vamos construir uma experiência que vale a pena jogar.</h2>
+            <p>Estou aberto a oportunidades, projetos freelancer e colaborações em desenvolvimento de jogos, programação Unity/C# e testes de gameplay.</p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="button button--primary" href="https://www.linkedin.com/in/gustavo-santos-85408a32b" target="_blank" rel="noopener noreferrer">
+              Falar pelo LinkedIn
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M10 14 19 5M19 14v5H5V5h5"></path></svg>
+            </a>
+            <a class="button button--secondary" href="https://github.com/GustavoSantos7inkiro" target="_blank" rel="noopener noreferrer">
+              Explorar GitHub
+            </a>
+            <span class="contact-status">Aberto a novas oportunidades</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="current-year">2026</span> Gustavo Santos Ferreira da Costa.</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/gustavo-santos-85408a32b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/GustavoSantos7inkiro" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#inicio">Voltar ao topo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const header = document.getElementById("site-header");
+      const menuToggle = document.getElementById("menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileLinks = mobileMenu.querySelectorAll("a");
+      const filterButtons = document.querySelectorAll("[data-filter]");
+      const projectCards = document.querySelectorAll(".project-card[data-category]");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const updateHeader = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 18);
+      };
+
+      const closeMenu = () => {
+        mobileMenu.classList.remove("is-open");
+        mobileMenu.setAttribute("aria-hidden", "true");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
+      };
+
+      const toggleMenu = () => {
+        const willOpen = !mobileMenu.classList.contains("is-open");
+        mobileMenu.classList.toggle("is-open", willOpen);
+        mobileMenu.setAttribute("aria-hidden", String(!willOpen));
+        menuToggle.setAttribute("aria-expanded", String(willOpen));
+        menuToggle.setAttribute("aria-label", willOpen ? "Fechar menu" : "Abrir menu");
+      };
+
+      updateHeader();
+      window.addEventListener("scroll", updateHeader, { passive: true });
+      menuToggle.addEventListener("click", toggleMenu);
+      mobileLinks.forEach((link) => link.addEventListener("click", closeMenu));
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!mobileMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+          closeMenu();
+        }
+      });
+
+      if (prefersReducedMotion) {
+        document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.13, rootMargin: "0px 0px -40px" }
+        );
+
+        document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+
+          filterButtons.forEach((item) => item.classList.remove("is-active"));
+          button.classList.add("is-active");
+
+          projectCards.forEach((card) => {
+            const shouldShow = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("is-hidden", !shouldShow);
+          });
+        });
+      });
+
+      const sections = [...document.querySelectorAll("main section[id]")];
+      const desktopNavLinks = [...document.querySelectorAll(".nav-links a")];
+
+      if (sections.length && desktopNavLinks.length) {
+        const sectionObserver = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((entry) => entry.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+            if (!visible) return;
+
+            desktopNavLinks.forEach((link) => {
+              const isCurrent = link.getAttribute("href") === `#${visible.target.id}`;
+              if (isCurrent) link.setAttribute("aria-current", "page");
+              else link.removeAttribute("aria-current");
+            });
+          },
+          { threshold: [0.25, 0.5, 0.75], rootMargin: "-18% 0px -55%" }
+        );
+
+        sections.forEach((section) => sectionObserver.observe(section));
+      }
+
+      document.getElementById("current-year").textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
